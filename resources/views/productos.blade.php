@@ -1,6 +1,7 @@
 @extends('layouts.website')
 
-@section('title', 'Beauty Bonita - Productos')
+@section('title', 'Productos de belleza y cuidado personal | Beauty Bonita Aguascalientes')
+@section('meta_description', 'Productos profesionales para el cuidado de uñas, cabello, pestañas y piel, disponibles en Beauty Bonita, tu salón de belleza en Aguascalientes.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/beauty/productos-page.css') }}">

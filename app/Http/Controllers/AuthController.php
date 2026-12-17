@@ -274,7 +274,7 @@ class AuthController extends Controller
         switch ($user->role_id) {
             case 3: return redirect()->intended('/admin/home');  // Admin
             case 2: return redirect()->intended('/admin/home');  // Empleado
-            case 1: return redirect()->intended('/home');        // ✅ Cliente
+            case 1: return redirect()->intended('/');        // ✅ Cliente
             default:
                 Auth::logout();
                 return redirect()->route('login.form')

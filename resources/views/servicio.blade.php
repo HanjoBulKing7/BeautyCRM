@@ -1,7 +1,8 @@
 {{-- resources/views/servicio.blade.php --}}
 @extends('layouts.website')
 
-@section('title', 'Beauty Bonita - Servicio')
+@section('title', 'Servicios de belleza en Aguascalientes: uñas, pestañas, cejas y más | Beauty Bonita')
+@section('meta_description', 'Conoce todos los servicios de Beauty Bonita en Aguascalientes: uñas, extensiones de pestañas, cejas, faciales, peinados, maquillaje y perforaciones. Consulta precios y agenda en línea.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/beauty/servicios-page.css') }}">

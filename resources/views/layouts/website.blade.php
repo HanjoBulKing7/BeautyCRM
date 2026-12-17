@@ -6,24 +6,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     {{-- ==========================================
-         SEO & Meta Tags
+         SEO: cada página puede definir title, meta_description, og_image y robots
        ========================================== --}}
-    <title>@yield('title', 'Beauty Studio - Salón de Belleza en Aguascalientes')</title>
-    <meta name="description" content="Encuentra los mejores servicios de belleza en Aguascalientes. Expertos en uñas acrílicas, extensiones de pestañas, microblading, balayage y maquillaje profesional. ¡Agenda tu cita hoy!">
-    <meta name="keywords" content="estudio de belleza en Aguascalientes, salón de belleza Aguascalientes, uñas acrílicas, extensiones de pestañas, microblading, balayage, maquillaje profesional, manicura y pedicura, diseño de cejas, alaciado permanente, agendar cita de belleza">
-    
-    {{-- URL Canónica (Evita penalizaciones de Google por contenido duplicado) --}}
-    <link rel="canonical" href="{{ url()->current() }}">
+    @php
+        $seoTitulo = trim($__env->yieldContent('title', 'Beauty Bonita | Salón de belleza en Aguascalientes'));
+        $seoDescripcion = trim($__env->yieldContent('meta_description', 'Salón de belleza en Aguascalientes: uñas acrílicas y gelish, extensiones de pestañas, diseño de cejas, faciales, peinados y maquillaje profesional. Agenda tu cita en línea en Beauty Bonita.'));
+        $seoImagen = trim($__env->yieldContent('og_image', asset('images/vista-previa-social.jpg')));
+        $seoRobots = trim($__env->yieldContent('robots', 'index, follow, max-image-preview:large'));
+        $seoCanonica = url()->current();
+    @endphp
+    <title>{{ $seoTitulo }}</title>
+    <meta name="description" content="{{ $seoDescripcion }}">
+    <meta name="robots" content="{{ $seoRobots }}">
+    <link rel="canonical" href="{{ $seoCanonica }}">
+    <meta name="theme-color" content="#eee7df">
+    @if (config('services.google.site_verification'))
+        <meta name="google-site-verification" content="{{ config('services.google.site_verification') }}">
+    @endif
 
-    {{-- ==========================================
-         Open Graph (Tarjetas para WhatsApp y Redes)
-       ========================================== --}}
-    <meta property="og:title" content="@yield('title', 'Beauty Studio - Salón de Belleza en Aguascalientes')">
-    <meta property="og:description" content="Expertos en uñas acrílicas, pestañas, maquillaje y más en Aguascalientes. ¡Agenda tu cita hoy!">
-    <meta property="og:url" content="{{ url()->current() }}">
+    {{-- Open Graph / WhatsApp / Facebook --}}
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Beauty Bonita">
     <meta property="og:type" content="website">
-    {{-- Nota: Sube una imagen bonita de tu estudio de 1200x630px en public/images/ --}}
-    <meta property="og:image" content="{{ asset('images/vista-previa-social.jpg') }}">
+    <meta property="og:title" content="{{ $seoTitulo }}">
+    <meta property="og:description" content="{{ $seoDescripcion }}">
+    <meta property="og:url" content="{{ $seoCanonica }}">
+    <meta property="og:image" content="{{ $seoImagen }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitulo }}">
+    <meta name="twitter:description" content="{{ $seoDescripcion }}">
+    <meta name="twitter:image" content="{{ $seoImagen }}">
+
+    {{-- Ficha del negocio para Google (datos estructurados schema.org) --}}
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BeautySalon',
+        '@id' => url('/') . '#negocio',
+        'name' => 'Beauty Bonita',
+        'url' => url('/'),
+        'logo' => asset('images/logo-email.png'),
+        'image' => [asset('images/vista-previa-social.jpg'), asset('images/sucursal/c8.webp')],
+        'description' => 'Salón de belleza en Aguascalientes: uñas, pestañas, cejas, faciales, peinados y maquillaje.',
+        'telephone' => '+52 449 404 9194',
+        'priceRange' => '$$',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'addressLocality' => 'Aguascalientes',
+            'addressRegion' => 'Ags.',
+            'addressCountry' => 'MX',
+        ],
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 21.928188, 'longitude' => -102.301033],
+        'hasMap' => 'https://maps.app.goo.gl/7eWofigTwTfLXbxX6',
+        'areaServed' => 'Aguascalientes',
+        'openingHoursSpecification' => [[
+            '@type' => 'OpeningHoursSpecification',
+            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            'opens' => '09:00',
+            'closes' => '19:00',
+        ]],
+        'potentialAction' => [
+            '@type' => 'ReserveAction',
+            'target' => url('/agendar-cita'),
+            'name' => 'Agendar cita',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    </script>
+    @stack('seo')
 
     {{-- ==========================================
          Archivos CSS, Favicon y Fuentes

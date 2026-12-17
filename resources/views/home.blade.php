@@ -1,7 +1,8 @@
 {{-- resources/views/nosotros.blade.php --}}
 @extends('layouts.website')
 
-@section('title', 'Beauty Bonita - Salon de Belleza')
+@section('title', 'Beauty Bonita | Salón de belleza en Aguascalientes')
+@section('meta_description', 'Salón de belleza en Aguascalientes: uñas acrílicas y gelish, extensiones de pestañas, diseño de cejas, faciales, peinados y maquillaje profesional. Agenda tu cita en línea en Beauty Bonita.')
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('css/beauty/people.css') }}">

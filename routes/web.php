@@ -23,16 +23,17 @@ use App\Http\Controllers\PublicMediaController;
 use App\Http\Controllers\CumpleanosClienteController;
 use App\Http\Controllers\BajaCorreosController;
 
-// ✅ ROOT: siempre manda a Home pública
-Route::get('/', function () {
-    return redirect()->route('cliente.home'); // /home
-})->name('root');
-
 // =============================
 // Rutas Públicas (Cliente)
 // =============================
-Route::get('/home', [HomeController::class, 'index'])
+// La portada vive en "/" (lo que Google indexa); /home queda como alias permanente.
+Route::get('/', [HomeController::class, 'index'])
     ->name('cliente.home');
+Route::redirect('/home', '/', 301)->name('root');
+
+// SEO: mapa del sitio para Google
+Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])
+    ->name('sitemap');
 
 Route::get('/media/public/{path}', [PublicMediaController::class, 'show'])
     ->where('path', '.*')

@@ -1,7 +1,8 @@
 {{-- resources/views/agendarcita.blade.php --}}
 @extends('layouts.website')
 
-@section('title', 'Agendar cita - Beauty Bonita Studio')
+@section('title', 'Agendar cita en línea | Beauty Bonita Aguascalientes')
+@section('meta_description', 'Reserva tu cita en Beauty Bonita en minutos: elige servicio, profesional y horario disponible. Salón de belleza en Aguascalientes.')
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('css/agendarcita.css') }}">

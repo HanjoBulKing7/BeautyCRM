@@ -1,7 +1,8 @@
 {{-- resources/views/home.blade.php --}}
 @extends('layouts.website')
 
-@section('title', 'Beauty Bonita - Galeria')
+@section('title', 'Galería de trabajos: uñas, pestañas y peinados | Beauty Bonita')
+@section('meta_description', 'Mira fotos reales de nuestros trabajos de uñas, pestañas, cejas, peinados y maquillaje en Beauty Bonita, salón de belleza en Aguascalientes.')
 @push('styles')
   <link rel="stylesheet" href="{{ asset('css/galeria-pages.css') }}">
   <link rel="stylesheet" href="{{ asset('css/beauty/homehero.css') }}">

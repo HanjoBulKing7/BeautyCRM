@@ -1,6 +1,7 @@
 @extends('layouts.website')
 
 @section('title', 'Mis Reservas')
+@section('robots', 'noindex, nofollow')
 @section('page-title', 'Mis Reservas')
 
 @push('styles')

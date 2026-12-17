@@ -1,7 +1,8 @@
 {{-- resources/views/nosotros.blade.php --}}
 @extends('layouts.website')
 
-@section('title', 'Beauty Bonita - Nosotros')
+@section('title', 'Nosotros | Beauty Bonita, salón de belleza en Aguascalientes')
+@section('meta_description', 'Conoce Beauty Bonita: nuestro estudio, nuestra forma de trabajar y por qué somos el salón de belleza de confianza en Aguascalientes.')
 
 @section('content')
 
