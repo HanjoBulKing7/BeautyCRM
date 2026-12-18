@@ -69,6 +69,10 @@ class CitaController extends Controller
         $fecha = Carbon::parse($date);
         $dow   = $fecha->dayOfWeek; // 0..6 (Dom..Sáb), igual que servicio_horarios y la reserva en línea
 
+        if (\App\Models\DiaInhabil::motivo($fecha->toDateString())) {
+            return [];
+        }
+
         $ids = collect($servicios)
             ->map(fn($v) => (int)$v)
             ->filter()
@@ -946,6 +950,10 @@ class CitaController extends Controller
 
         $agenda = app(\App\Services\AgendaOcupacion::class);
         $fecha  = Carbon::parse($validated['fecha_cita'])->toDateString();
+
+        if ($motivo = \App\Models\DiaInhabil::motivo($fecha)) {
+            return "Ese día el salón está cerrado ({$motivo}). Elige otra fecha o ábrelo en Días cerrados.";
+        }
         $tramos = [];
         foreach ($pivotData as $p) {
             $emp = (int) ($p['id_empleado'] ?? 0);

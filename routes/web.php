@@ -236,6 +236,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'staff'])->group(fun
     // Servicios
     Route::resource('servicios', ServicioController::class);
 
+    // Días cerrados (festivos, vacaciones): no se puede agendar
+    Route::get('dias-inhabiles', [App\Http\Controllers\DiaInhabilController::class, 'index'])->name('dias-inhabiles.index');
+    Route::post('dias-inhabiles', [App\Http\Controllers\DiaInhabilController::class, 'store'])->name('dias-inhabiles.store');
+    Route::delete('dias-inhabiles/{diaInhabil}', [App\Http\Controllers\DiaInhabilController::class, 'destroy'])->name('dias-inhabiles.destroy');
+
     // Ventas (solo lectura)
     Route::get('/ventas', [VentaController::class, 'index'])->name('ventas.index');
     Route::get('/ventas/{id}', [VentaController::class, 'show'])->name('ventas.show');

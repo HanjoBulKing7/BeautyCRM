@@ -7,6 +7,7 @@ use App\Models\Cliente;
 use App\Models\Cupon;
 use App\Models\Servicio;
 use App\Services\AgendaOcupacion;
+use App\Models\DiaInhabil;
 use App\Services\CitaConfirmacion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -158,6 +159,9 @@ class AgendarCitaPublicController extends Controller
 
         // ✅ No días pasados
         $fecha = Carbon::parse($request->input('fecha_cita'))->startOfDay();
+        if ($motivo = DiaInhabil::motivo($fecha->toDateString())) {
+            return back()->with('error', "Ese día el salón está cerrado ({$motivo}). Elige otra fecha.")->withInput();
+        }
         $hoy = Carbon::now()->startOfDay();
         if ($fecha->lt($hoy)) {
             return back()->with('error', 'No puedes agendar en fechas pasadas.')->withInput();
@@ -395,6 +399,10 @@ class AgendarCitaPublicController extends Controller
             return response()->json(['ok' => true, 'horas' => []]);
         }
 
+        if (DiaInhabil::motivo($fecha->toDateString())) {
+            return response()->json(['ok' => true, 'horas' => [], 'cerrado' => true]);
+        }
+
         $items = $this->parseItemsFromRequest($request);
         if ($items->isEmpty() || $items->contains(fn ($it) => empty($it['id_empleado']))) {
             return response()->json(['ok' => true, 'horas' => []]);
@@ -528,10 +536,16 @@ class AgendarCitaPublicController extends Controller
         }
 
         $days = [];
+        $cerrados = DiaInhabil::entre($start->toDateString(), $end->toDateString());
 
         for ($d = $start->copy(); $d->lte($end); $d->addDay()) {
             $ymd = $d->toDateString();
             $dow = $d->dayOfWeek; // 0..6
+
+            if (isset($cerrados[$ymd])) {
+                $days[$ymd] = ['disabled' => true, 'slots' => 0, 'cerrado' => $cerrados[$ymd]];
+                continue;
+            }
 
             $horariosByService = [];
             $hasAll = true;
