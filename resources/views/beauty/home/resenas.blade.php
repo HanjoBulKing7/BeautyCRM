@@ -23,7 +23,7 @@
                 @endif
             @endfor
         </div>
-        <p class="reviews-count">Basado en {{ number_format($reviews['total_ratings']) }} reseñas en Google</p>
+        <p class="reviews-count">{{ number_format($reviews['total_ratings']) }} reseñas en Google</p>
     </div>
 
     {{-- Contenedor flex con scroll --}}
@@ -55,7 +55,7 @@
 
     {{-- Botón de acción --}}
     <div class="reviews-action">
-        <a href="https://maps.app.goo.gl/7eWofigTwTfLXbxX6" target="_blank" class="google-btn">
+        <a href="{{ $reviews['url'] ?? config('resenas.url') }}" target="_blank" rel="noopener" class="google-btn">
             Ver todas en Google
         </a>
     </div>

@@ -21,7 +21,7 @@ class HomeController extends Controller
     private function getGoogleReviews()
     {
         // Usar cache para no exceder límites de API
-        return Cache::remember('google_reviews', 86400, function () {
+        return Cache::remember('google_reviews_v2', 86400, function () {
             
             $apiKey = env('GOOGLE_PLACES_API_KEY');
             $placeId = env('GOOGLE_PLACE_ID'); // También lo pondremos en .env
@@ -42,8 +42,8 @@ class HomeController extends Controller
                     $data = $response->json();
                     
                     return [
-                        'average_rating' => $data['rating'] ?? 4.9,
-                        'total_ratings' => $data['userRatingCount'] ?? 120,
+                        'average_rating' => $data['rating'] ?? config('resenas.calificacion'),
+                        'total_ratings' => $data['userRatingCount'] ?? config('resenas.total'),
                         'reviews' => array_map(function($review) {
                             return [
                                 'text' => $review['text']['text'] ?? 'Excelente servicio',
@@ -66,31 +66,21 @@ class HomeController extends Controller
         });
     }
     
+    /** Reseñas reales de Google guardadas en config/resenas.php (sin API). */
     private function getFallbackReviews()
     {
+        $c = config('resenas');
+
         return [
-            'average_rating' => 4.9,
-            'total_ratings' => 120,
-            'reviews' => [
-                [
-                    'text' => 'Excelente servicio, muy profesionales y el resultado fue increíble. Sin duda regreso.',
-                    'author' => 'María López',
-                    'rating' => 5,
-                    'relativeTime' => 'hace 2 días',
-                ],
-                [
-                    'text' => 'El lugar es hermoso y el trato es súper amable. Me encantó mi maquillaje.',
-                    'author' => 'Andrea Ruiz',
-                    'rating' => 5,
-                    'relativeTime' => 'hace 1 semana',
-                ],
-                [
-                    'text' => 'Calidad y profesionalismo en cada detalle. 100% recomendado.',
-                    'author' => 'Fernanda Gómez',
-                    'rating' => 5,
-                    'relativeTime' => 'hace 2 semanas',
-                ]
-            ]
+            'average_rating' => (float) $c['calificacion'],
+            'total_ratings'  => (int) $c['total'],
+            'url'            => $c['url'],
+            'reviews'        => array_map(fn ($r) => [
+                'text'         => $r['texto'],
+                'author'       => $r['autor'],
+                'rating'       => $r['estrellas'],
+                'relativeTime' => $r['cuando'],
+            ], $c['resenas']),
         ];
     }
 }

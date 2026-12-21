@@ -24,7 +24,7 @@
       <div class="bb-promo-white__header" data-aos="fade-up">
         <span class="gallery__kicker">OFERTA EXCLUSIVA</span>
        <h2 class="bb-promo-white__title">
-        Tu primera experiencia <br><span>con un beneficio exclusivo</span>
+        Tu primera experiencia <br><span class="bb-promo-white__accent">con un beneficio exclusivo</span>
       </h2>
       
       <p class="bb-promo-white__desc">
@@ -177,6 +177,15 @@
   margin: 0;
 }
 
+.bb-promo-white__title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #11141c;
+  margin: 10px 0 18px;
+}
+.bb-promo-white__accent { color: #b8923a; font-style: italic; }
 .bb-promo-white__desc {
   font-size: 1.05rem;
   color: #555;

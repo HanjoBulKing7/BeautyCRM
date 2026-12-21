@@ -14,7 +14,6 @@
 @endpush
 
 @section('content')
-  @include('beauty.partials.whatsapp-icon')
   @include('beauty.partials.header')
 
   @php
