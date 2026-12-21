@@ -31,6 +31,10 @@ Route::get('/', [HomeController::class, 'index'])
     ->name('cliente.home');
 Route::redirect('/home', '/', 301)->name('root');
 
+// Propuesta de rediseño (aparte de la portada actual; no se indexa en Google)
+Route::get('/nuevo-inicio', [HomeController::class, 'rediseno'])
+    ->name('rediseno');
+
 // SEO: mapa del sitio para Google
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])
     ->name('sitemap');

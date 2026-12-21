@@ -17,6 +17,25 @@ class HomeController extends Controller
         // Pasar los datos a la vista
         return view('home', compact('reviews'));
     }
+
+    /**
+     * Propuesta de rediseño (página aparte, no indexada).
+     * Usa los mismos servicios, reseñas y la misma reserva que el sitio actual.
+     */
+    public function rediseno()
+    {
+        $reviews = $this->getGoogleReviews();
+
+        $categorias = CategoriaServicio::query()
+            ->where('estado', 'activo')
+            ->with(['servicios' => fn ($q) => $q->where('estado', 'activo')->orderBy('precio')])
+            ->orderBy('nombre')
+            ->get()
+            ->filter(fn ($c) => $c->servicios->isNotEmpty())
+            ->values();
+
+        return view('rediseno', compact('reviews', 'categorias'));
+    }
     
     private function getGoogleReviews()
     {
