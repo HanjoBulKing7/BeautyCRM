@@ -89,9 +89,6 @@
     {{-- Tipografía centralizada --}}
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
 
-    {{-- Las animaciones que entran de lado no deben ensanchar la página en celular --}}
-    <style>html, body { overflow-x: clip; max-width: 100%; }</style>
-
     {{-- Aquí se cargarán los estilos de los módulos --}}
     @stack('styles')
 </head>
