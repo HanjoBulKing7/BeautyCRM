@@ -40,13 +40,14 @@
     <meta name="description" content="Uñas, pestañas, cejas, faciales, peinados y maquillaje en Aguascalientes. Agenda tu cita en línea en Beauty Bonita.">
     {{-- Es una propuesta: que Google no la indexe todavía --}}
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0e0c0a">
+    <meta name="theme-color" content="#faf6ef">
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="{{ $img('facial-vapor') }}">
-    <link rel="stylesheet" href="{{ asset('css/rediseno.css') }}?v=1">
+    <link rel="preload" as="image" href="{{ $img('hero-salon') }}" media="(min-width: 701px)">
+    <link rel="preload" as="image" href="{{ $img('hero-salon-movil') }}" media="(max-width: 700px)">
+    <link rel="stylesheet" href="{{ asset('css/rediseno.css') }}?v={{ filemtime(public_path('css/rediseno.css')) }}">
 </head>
 <body class="rd">
 
@@ -54,7 +55,8 @@
 <header class="rd-header" id="rdHeader">
     <div class="rd-wrap rd-header__in">
         <a href="{{ route('rediseno') }}" class="rd-brand" aria-label="Beauty Bonita - Inicio">
-            <img src="{{ asset('iconos/logo blanco.png') }}" alt="Beauty Bonita" width="132" height="44">
+            <img class="rd-brand__light" src="{{ asset('iconos/logo blanco.png') }}" alt="Beauty Bonita" width="132" height="44">
+            <img class="rd-brand__dark" src="{{ asset('iconos/logo negro.png') }}" alt="" aria-hidden="true" width="132" height="44">
         </a>
 
         <nav class="rd-nav" id="rdNav" aria-label="Principal">
@@ -80,23 +82,23 @@
 
 <main class="rd-main">
 
-{{-- ===================== HERO ===================== --}}
+{{-- ===================== HERO (foto del salón, como la portada actual) ===================== --}}
 <section class="rd-hero" id="inicio">
-    <div class="rd-glow rd-glow--gold"></div>
-    <div class="rd-glow rd-glow--rose"></div>
-    <div class="rd-glow rd-glow--white"></div>
+    <div class="rd-hero__media">
+        <picture>
+            <source media="(max-width: 700px)" srcset="{{ $img('hero-salon-movil') }}">
+            <img class="rd-hero__bg" id="rdHeroBg" src="{{ $img('hero-salon') }}" alt="Tocador de mármol con letrero de neón en Beauty Bonita" width="2400" height="1350">
+        </picture>
+        <div class="rd-hero__shade"></div>
+        <div class="rd-hero__veil" id="rdHeroVeil"></div>
+    </div>
 
-    <div class="rd-wrap rd-hero__grid" id="rdHeroInner">
-        <div class="rd-hero__copy">
-            <span class="rd-pill rd-pill--dark"><i class="rd-dot"></i> Agenda abierta · Trojes de Oriente, Ags.</span>
-            <h1 class="rd-hero__title">
-                Tu belleza,<br>en manos de
-                <span class="rd-grad rd-serif">verdaderas expertas</span>
-            </h1>
-            <p class="rd-hero__lead">
-                Uñas, pestañas, cejas, faciales, color y peinados en un espacio pensado para ti.
-                Elige tu servicio y reserva en minutos, <strong>sin pagar por adelantado</strong>.
-            </p>
+    <div class="rd-hero__content">
+        <div class="rd-hero__text" id="rdHeroText">
+            <span class="rd-hero__kicker">Salón</span>
+            <h1 class="rd-hero__title">Beauty Bonita</h1>
+            <span class="rd-hero__sub">de belleza</span>
+            <p class="rd-hero__lead">Uñas, pestañas, cejas, faciales, color y peinados. Reserva en minutos, sin pagar por adelantado.</p>
             <div class="rd-hero__ctas">
                 <a href="#servicios" class="rd-btn rd-btn--gold rd-shine" data-go>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
@@ -104,33 +106,12 @@
                 </a>
                 <a href="#experiencia" class="rd-btn rd-btn--glass" data-go>Conocer el salón</a>
             </div>
-            <ul class="rd-hero__trust">
-                <li><b>{{ $calif }}</b><span>★ en Google</span></li>
-                <li><b>{{ $totalServicios }}</b><span>servicios</span></li>
-                <li><b>24/7</b><span>agenda en línea</span></li>
-            </ul>
         </div>
+    </div>
 
-        <div class="rd-hero__visual" id="rdTiltArea">
-            <div class="rd-tilt" id="rdTilt">
-                <figure class="rd-hero__photo">
-                    <img src="{{ $img('facial-vapor') }}" alt="Facial con vapor en cabina de Beauty Bonita" width="1120" height="1400">
-                </figure>
-
-                {{-- Tarjeta de "reserva en vivo" (equivalente a la zona de construcción de TWP) --}}
-                <div class="rd-booking">
-                    <div class="rd-booking__top"><i></i><i></i><i></i><span>beautybonita.com.mx/agendar-cita</span></div>
-                    <p class="rd-booking__label">Reservando</p>
-                    <p class="rd-booking__service"><span class="rd-typing" id="rdTyping">Facial hidratante</span></p>
-                    <div class="rd-booking__bar"><span></span></div>
-                    <p class="rd-booking__ok">✓ Confirmación por correo</p>
-                </div>
-
-                <div class="rd-float rd-float--1"><span class="rd-float__ico">★</span><div><b>{{ $calif }} en Google</b><small>{{ $totalResenas }} reseñas reales</small></div></div>
-                <div class="rd-float rd-float--2"><span class="rd-float__ico">💳</span><div><b>Sin anticipo</b><small>Pagas en el salón</small></div></div>
-                <div class="rd-float rd-float--3"><span class="rd-float__ico">🎁</span><div><b>15% primera cita</b><small>Reservando en línea</small></div></div>
-            </div>
-        </div>
+    <div class="rd-hero__badges" aria-hidden="true">
+        <div class="rd-float rd-float--1"><span class="rd-float__ico">★</span><div><b>{{ $calif }} en Google</b><small>{{ $totalResenas }} reseñas reales</small></div></div>
+        <div class="rd-float rd-float--2"><span class="rd-float__ico">🎁</span><div><b>15% primera cita</b><small>Reservando en línea</small></div></div>
     </div>
 
     <a href="#servicios" class="rd-scrollcue" data-go aria-label="Bajar a servicios"><span></span></a>
@@ -200,27 +181,27 @@
 </section>
 
 {{-- ===================== EXPERIENCIA (oscura) ===================== --}}
-<section class="rd-section rd-dark" id="experiencia">
+<section class="rd-section rd-blush" id="experiencia">
     <div class="rd-glow rd-glow--gold rd-glow--sm"></div>
     <div class="rd-wrap rd-exp">
         <div class="rd-exp__copy">
-            <span class="rd-pill rd-pill--dark"><i class="rd-dot"></i> Beauty Bonita Studio</span>
-            <h2 class="rd-h2 rd-h2--light">Un espacio creado para <span class="rd-grad rd-serif">consentirte</span></h2>
+            <span class="rd-pill"><i class="rd-dot"></i> Beauty Bonita Studio</span>
+            <h2 class="rd-h2">Un espacio creado para <span class="rd-grad rd-serif">consentirte</span></h2>
             <p class="rd-fill" data-fill>
                 Mármol, luz cálida y detalles dorados. Cada cabina está pensada para que te relajes mientras
                 nuestras especialistas trabajan con productos profesionales y técnicas actuales.
                 Aquí no eres un turno más: eres nuestra invitada.
             </p>
             <ul class="rd-rows">
-                <li data-reveal><span class="rd-icon rd-icon--dark">🌿</span><div><b>Productos profesionales</b><small>Marcas de salón para cabello, uñas y piel</small></div></li>
-                <li data-reveal><span class="rd-icon rd-icon--dark">👩‍🎨</span><div><b>Especialistas por servicio</b><small>Eliges con quién te atiendes al reservar</small></div></li>
-                <li data-reveal><span class="rd-icon rd-icon--dark">🕯️</span><div><b>Cabinas privadas</b><small>Faciales y tratamientos con calma</small></div></li>
+                <li data-reveal><span class="rd-icon">🌿</span><div><b>Productos profesionales</b><small>Marcas de salón para cabello, uñas y piel</small></div></li>
+                <li data-reveal><span class="rd-icon">👩‍🎨</span><div><b>Especialistas por servicio</b><small>Eliges con quién te atiendes al reservar</small></div></li>
+                <li data-reveal><span class="rd-icon">🕯️</span><div><b>Cabinas privadas</b><small>Faciales y tratamientos con calma</small></div></li>
             </ul>
             <a href="#servicios" class="rd-btn rd-btn--gold rd-shine" data-go>Reservar mi lugar</a>
         </div>
         <div class="rd-exp__media">
             <figure class="rd-clip rd-exp__a"><img src="{{ $img('recepcion') }}" alt="Recepción de Beauty Bonita" loading="lazy" width="1800" height="1200"></figure>
-            <figure class="rd-clip rd-exp__b"><img src="{{ $img('pestanas-luz') }}" alt="Aplicación de pestañas" loading="lazy" width="1400" height="1750"></figure>
+            <figure class="rd-clip rd-exp__b"><img src="{{ $img('unas') }}" alt="Manicura en tonos nude" loading="lazy" width="1200" height="1200"></figure>
             <div class="rd-badge-float">
                 <span>★</span>
                 <div><b>{{ $calif }} / 5</b><small>Calificación en Google</small></div>
@@ -259,11 +240,11 @@
 </section>
 
 {{-- ===================== GALERÍA horizontal ===================== --}}
-<section class="rd-gallery rd-dark" id="galeria">
+<section class="rd-gallery rd-white" id="galeria">
     <div class="rd-gallery__pin" id="rdGalleryPin">
         <div class="rd-wrap rd-gallery__head">
-            <span class="rd-pill rd-pill--dark"><i class="rd-dot"></i> Galería</span>
-            <h2 class="rd-h2 rd-h2--light">Conoce <span class="rd-grad rd-serif">el salón</span></h2>
+            <span class="rd-pill"><i class="rd-dot"></i> Galería</span>
+            <h2 class="rd-h2">Conoce <span class="rd-grad rd-serif">el salón</span></h2>
         </div>
         <div class="rd-gallery__track" id="rdTrack">
             @foreach ([
@@ -311,27 +292,27 @@
 </section>
 
 {{-- ===================== CTA + VISÍTANOS ===================== --}}
-<section class="rd-section rd-dark rd-cta" id="visitanos">
+<section class="rd-section rd-sand rd-cta" id="visitanos">
     <div class="rd-glow rd-glow--gold"></div>
     <div class="rd-glow rd-glow--rose"></div>
     <div class="rd-wrap rd-visit">
         <div class="rd-visit__copy">
-            <span class="rd-pill rd-pill--dark"><i class="rd-dot"></i> Te esperamos</span>
-            <h2 class="rd-h2 rd-h2--light">¿Lista para tu <span class="rd-grad rd-serif">próxima cita?</span></h2>
-            <p class="rd-lead-light">Reserva en línea en menos de un minuto o escríbenos si tienes dudas.</p>
+            <span class="rd-pill"><i class="rd-dot"></i> Te esperamos</span>
+            <h2 class="rd-h2">¿Lista para tu <span class="rd-grad rd-serif">próxima cita?</span></h2>
+            <p class="rd-sub rd-sub--left">Reserva en línea en menos de un minuto o escríbenos si tienes dudas.</p>
             <div class="rd-hero__ctas">
                 <a href="#servicios" class="rd-btn rd-btn--gold rd-shine" data-go>Agendar cita</a>
-                <a href="{{ $wa }}" target="_blank" rel="noopener" class="rd-btn rd-btn--glass">WhatsApp</a>
+                <a href="{{ $wa }}" target="_blank" rel="noopener" class="rd-btn rd-btn--outline">WhatsApp</a>
             </div>
             <ul class="rd-info">
-                <li data-reveal><span class="rd-icon rd-icon--dark">📍</span><div><b>Av. Independencia 1928</b><small>Trojes de Oriente II, Aguascalientes</small></div></li>
-                <li data-reveal><span class="rd-icon rd-icon--dark">🕘</span><div><b>Lun–Sáb 9:00 – 19:00</b><small>Domingo con cita previa</small></div></li>
-                <li data-reveal><span class="rd-icon rd-icon--dark">📞</span><div><b><a href="{{ $wa }}" target="_blank" rel="noopener">+52 449 404 9194</a></b><small>Llamadas y WhatsApp</small></div></li>
+                <li data-reveal><span class="rd-icon">📍</span><div><b>Av. Independencia 1928</b><small>Trojes de Oriente II, Aguascalientes</small></div></li>
+                <li data-reveal><span class="rd-icon">🕘</span><div><b>Lun–Sáb 9:00 – 19:00</b><small>Domingo con cita previa</small></div></li>
+                <li data-reveal><span class="rd-icon">📞</span><div><b><a href="{{ $wa }}" target="_blank" rel="noopener">+52 449 404 9194</a></b><small>Llamadas y WhatsApp</small></div></li>
             </ul>
         </div>
         <div class="rd-visit__media">
             <figure class="rd-clip"><img src="{{ $img('arcos') }}" alt="Interior de Beauty Bonita" loading="lazy"></figure>
-            <a class="rd-btn rd-btn--glass rd-visit__map" href="https://maps.app.goo.gl/7eWofigTwTfLXbxX6" target="_blank" rel="noopener">Cómo llegar →</a>
+            <a class="rd-btn rd-btn--white rd-visit__map" href="https://maps.app.goo.gl/7eWofigTwTfLXbxX6" target="_blank" rel="noopener">Cómo llegar →</a>
         </div>
     </div>
 </section>
@@ -342,7 +323,7 @@
 <footer class="rd-footer">
     <div class="rd-wrap rd-footer__grid">
         <div>
-            <img src="{{ asset('iconos/logo blanco.png') }}" alt="Beauty Bonita" width="150" height="50" loading="lazy">
+            <img src="{{ asset('iconos/logo negro.png') }}" alt="Beauty Bonita" width="150" height="50" loading="lazy">
             <p>Salón de belleza en Aguascalientes. Uñas, pestañas, cejas, faciales, color, peinados y maquillaje.</p>
         </div>
         <div>
@@ -375,12 +356,9 @@
     Agendar cita
 </a>
 
-<script>
-    window.RD_SERVICIOS = @json($categorias->flatMap(fn ($c) => $c->servicios->pluck('nombre_servicio'))->shuffle()->take(8)->values());
-</script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="{{ asset('js/rediseno.js') }}?v=1" defer></script>
+<script src="{{ asset('js/rediseno.js') }}?v={{ filemtime(public_path('js/rediseno.js')) }}" defer></script>
 </body>
 </html>

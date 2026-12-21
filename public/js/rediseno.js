@@ -37,12 +37,15 @@
         else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + off, behavior: reduce ? 'auto' : 'smooth' });
     };
 
+    const header = $('#rdHeader');
+
     /* ---------- Menú ---------- */
     const burger = $('#rdBurger');
     const nav = $('#rdNav');
-    const cerrarMenu = () => { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); };
+    const cerrarMenu = () => { nav.classList.remove('is-open'); header.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); };
     burger.addEventListener('click', () => {
         const abierto = nav.classList.toggle('is-open');
+        header.classList.toggle('menu-open', abierto);
         burger.setAttribute('aria-expanded', abierto ? 'true' : 'false');
     });
     $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => {
@@ -54,7 +57,6 @@
     }));
 
     /* ---------- Header y barra móvil ---------- */
-    const header = $('#rdHeader');
     const bar = $('#rdMobileBar');
     const servicios = $('#servicios');
     const onScroll = () => {
@@ -63,7 +65,7 @@
         // La barra aparece al pasar el hero y se esconde mientras ves los servicios
         const r = servicios.getBoundingClientRect();
         const enServicios = r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;
-        bar.classList.toggle('is-on', y > window.innerHeight * 0.7 && !enServicios);
+        bar.classList.toggle('is-on', y > window.innerHeight * 1.2 && !enServicios);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -178,10 +180,16 @@
     if (reduce || !window.gsap || !window.ScrollTrigger) return;
 
     // Hero: se desvanece y se aleja al bajar (como el hero de TWP)
-    gsap.to('#rdHeroInner', {
-        opacity: 0, scale: 0.94, y: -40, ease: 'none',
-        scrollTrigger: { trigger: '.rd-hero', start: 'top top', end: 'bottom top', scrub: true },
+    // (misma idea que la portada actual: se fija, la foto hace zoom y el texto crece y se va;
+    //  aquí el velo es crema en vez de negro, para pasar suave a las secciones claras)
+    const heroTl = gsap.timeline({
+        scrollTrigger: { trigger: '.rd-hero', start: 'top top', end: '+=110%', scrub: true, pin: true, anticipatePin: 1 },
     });
+    heroTl.to('#rdHeroBg', { scale: 1.22, ease: 'none' }, 0)
+        .to('#rdHeroText', { scale: 1.12, ease: 'none' }, 0)
+        .to('.rd-hero__badges, .rd-scrollcue', { opacity: 0, ease: 'none', duration: 0.35 }, 0)
+        .to('#rdHeroText', { opacity: 0, ease: 'none', duration: 0.4 }, 0.5)
+        .to('#rdHeroVeil', { opacity: 1, ease: 'none', duration: 0.45 }, 0.55);
 
     // Servicios entra con zoom suave desde el hero
     gsap.from('#servicios .rd-wrap', {
