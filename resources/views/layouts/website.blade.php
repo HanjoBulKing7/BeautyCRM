@@ -60,6 +60,10 @@
         ],
         'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 21.928188, 'longitude' => -102.301033],
         'hasMap' => 'https://maps.app.goo.gl/7eWofigTwTfLXbxX6',
+        'sameAs' => array_values(array_filter(array_merge(
+            array_values(\Illuminate\Support\Arr::except(config('services.redes', []), ['whatsapp'])),
+            ['https://maps.app.goo.gl/7eWofigTwTfLXbxX6']
+        ))),
         'areaServed' => 'Aguascalientes',
         'openingHoursSpecification' => [[
             '@type' => 'OpeningHoursSpecification',
@@ -84,6 +88,9 @@
     
     {{-- Tipografía centralizada --}}
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
+
+    {{-- Las animaciones que entran de lado no deben ensanchar la página en celular --}}
+    <style>html, body { overflow-x: clip; max-width: 100%; }</style>
 
     {{-- Aquí se cargarán los estilos de los módulos --}}
     @stack('styles')

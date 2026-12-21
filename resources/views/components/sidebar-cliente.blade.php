@@ -1,7 +1,7 @@
 <ul class="space-y-3">
     <!-- Inicio Dashboard -->
     <li>
-        <a href="{{ url('/home') }}"
+        <a href="{{ url('/') }}"
            class="flex items-center p-3 rounded-lg text-lg transition-all duration-300 ease-in-out
                   {{ request()->is('home') ? 'bg-blue-500 bg-opacity-80 font-semibold' : 'hover:bg-blue-400 hover:bg-opacity-30' }}">
             <i class="fas fa-home mr-4 text-xl transition-transform duration-300"></i>

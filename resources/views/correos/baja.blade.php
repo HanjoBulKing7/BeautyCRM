@@ -53,7 +53,7 @@
         <p class="small">Los correos de tus citas (confirmaciones de reserva) se seguirán enviando.</p>
       @endif
 
-      <p class="small"><a href="{{ url('/home') }}" style="color:#8e6708;">Ir a Beauty Bonita</a></p>
+      <p class="small"><a href="{{ url('/') }}" style="color:#8e6708;">Ir a Beauty Bonita</a></p>
     </div>
   </div>
 </div>

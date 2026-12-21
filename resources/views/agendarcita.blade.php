@@ -5,11 +5,12 @@
 @section('meta_description', 'Reserva tu cita en Beauty Bonita en minutos: elige servicio, profesional y horario disponible. Salón de belleza en Aguascalientes.')
 
 @push('styles')
-  <link rel="stylesheet" href="{{ asset('css/agendarcita.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/agendarcita.css') }}?v=20261220d">
 @endpush
 
 @push('scripts')
-  <script src="{{ asset('js/agendarcita.js') }}" defer></script>
+  <script src="{{ asset('js/agendarcita.js') }}?v=20261220d" defer></script>
+  <script src="{{ asset('js/agendarcita-pasos.js') }}?v=20261220d" defer></script>
 @endpush
 
 @section('content')

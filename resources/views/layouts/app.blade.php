@@ -421,7 +421,7 @@
     <div>
       <div class="p-4 flex flex-col items-center justify-center gap-1">
         <img src="{{ asset('iconos/logo.png') }}" alt="Logo" class="h-12">
-        <a href="{{ url('/home') }}" class="text-[10px] font-light text-gray-500 hover:text-[rgba(201,162,74,1)] transition-colors">
+        <a href="{{ url('/') }}" class="text-[10px] font-light text-gray-500 hover:text-[rgba(201,162,74,1)] transition-colors">
           ver pagina web
         </a>
       </div>

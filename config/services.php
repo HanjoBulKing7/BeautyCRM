@@ -41,6 +41,13 @@ return [
         'review_url' => env('GOOGLE_REVIEW_URL', 'https://maps.app.goo.gl/7eWofigTwTfLXbxX6'),
         'site_verification' => env('GOOGLE_SITE_VERIFICATION'),
     ],
+    // Redes sociales del salón (se muestran en el pie de página y se le avisan a Google)
+    'redes' => array_filter([
+        'instagram' => env('REDES_INSTAGRAM', 'https://www.instagram.com/beautybonita_studio/'),
+        'facebook'  => env('REDES_FACEBOOK'),
+        'tiktok'    => env('REDES_TIKTOK'),
+        'whatsapp'  => env('REDES_WHATSAPP', 'https://wa.me/524494049194'),
+    ]),
     'stripe' => [
         'secret' => env('STRIPE_SECRET'),
         'key' => env('STRIPE_KEY'), // opcional (pk_)

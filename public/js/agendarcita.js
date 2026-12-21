@@ -2,7 +2,11 @@
   const ctx = window.__BOOKING_CTX__ || {};
 
   const serviciosMap = ctx.servicios || {}; // { [id]: {id_servicio, id_categoria, nombre_servicio, precio, descuento, duracion_minutos, imagen...} }
-  const categorias = Array.isArray(ctx.categorias) ? ctx.categorias : [];
+  // Solo categorías que tienen al menos un servicio (las vacías no se muestran)
+  const categorias = (Array.isArray(ctx.categorias) ? ctx.categorias : []).filter(cat => {
+    const id = String(cat.id_categoria ?? cat.id ?? cat.value ?? '');
+    return Object.values(serviciosMap).some(s => String(s.id_categoria ?? s.categoria_id ?? '') === id);
+  });
 
   // ✅ empleados por servicio + carga para balanceo
   const empleadosPorServicio = ctx.empleadosPorServicio || {}; // { [servicioId]: [{id,nombre,apellido}] }
@@ -253,6 +257,7 @@
         });
 
         onItemsChanged();
+        document.dispatchEvent(new CustomEvent('bb:servicio-agregado'));
       });
     });
   }
@@ -492,6 +497,7 @@
         renderCalendar();
         await fetchHorasDisponibles();
         updateSubmitState();
+        document.dispatchEvent(new CustomEvent('bb:fecha-elegida'));
       });
     });
   }
@@ -530,7 +536,11 @@
     const data = await res.json().catch(() => null);
     const horas = Array.isArray(data?.horas) ? data.horas : [];
 
-    if (elTimesTitle) elTimesTitle.textContent = `Horas disponibles (${state.selectedDate})`;
+    if (elTimesTitle) {
+      const [yy, mm, dd] = String(state.selectedDate).split('-').map(Number);
+      const bonita = new Date(yy, mm - 1, dd).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+      elTimesTitle.textContent = `Horas disponibles · ${bonita}`;
+    }
 
     if (!horas.length) {
       if (elTimesHint) elTimesHint.textContent = 'Prueba otro día o cambia el empleado.';
@@ -560,6 +570,7 @@
         btn.classList.add('is-selected');
 
         updateSubmitState();
+        document.dispatchEvent(new CustomEvent('bb:hora-elegida', { detail: { fecha: state.selectedDate, hora: h } }));
       });
     });
   }
@@ -647,6 +658,9 @@
 
     renderCalendar();
     updateSubmitState();
+    document.dispatchEvent(new CustomEvent('bb:reserva-lista', { detail: {
+      servicios: state.items.length, fecha: state.selectedDate, hora: state.selectedHour,
+    } }));
 
     form?.addEventListener('submit', (e) => {
       if (!canSubmit()) {

@@ -19,6 +19,7 @@
     target="_blank"
     rel="noopener"
     aria-label="Agendar cita por WhatsApp"
+    class="bb-wa-float"
     style="
         position: fixed;
         right: 38px;
@@ -32,7 +33,7 @@
     "
 >
     {{-- Leyenda primero (con flecha hacia el círculo a la derecha) --}}
-    <span
+    <span class="bb-wa-float__label"
         style="
             position: relative;
             background: {{ $bg }};

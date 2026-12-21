@@ -8,7 +8,7 @@
             <div class="Normal-header-container">
 
                 {{-- Logo (izquierda) --}}
-                <a href="{{ url('/home') }}" class="Normal-brand" aria-label="Beauty Bonita - Inicio">
+                <a href="{{ url('/') }}" class="Normal-brand" aria-label="Beauty Bonita - Inicio">
                     <img src="{{ asset('iconos/logo.png') }}" alt="Beauty Bonita Logo">
                 </a>
 
@@ -24,7 +24,7 @@
                 {{-- MENU (mobile full screen + desktop inline) --}}
                 <div class="Normal-menu" aria-hidden="true">
                     <div class="Normal-menu-header">
-                        <a href="{{ url('/home') }}" class="Normal-brand" aria-label="Beauty Bonita - Inicio">
+                        <a href="{{ url('/') }}" class="Normal-brand" aria-label="Beauty Bonita - Inicio">
                             <img src="{{ asset('iconos/logo.png') }}" alt="Beauty Bonita Logo">
                         </a>
 
@@ -40,7 +40,7 @@
                     <ul class="Normal-menu-inner">
                         @unless(request()->is('home'))
                             <li class="Normal-menu-item">
-                                <a href="{{ url('/home') }}" class="Normal-menu-link">Inicio</a>
+                                <a href="{{ url('/') }}" class="Normal-menu-link">Inicio</a>
                             </li>
                         @endunless
                         <li class="Normal-menu-item">
