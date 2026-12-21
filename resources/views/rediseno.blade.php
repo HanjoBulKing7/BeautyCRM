@@ -10,19 +10,44 @@
     $visual = function ($nombre) {
         $n = Str::lower(Str::ascii($nombre));
         return match (true) {
-            str_contains($n, 'una')                                   => ['unas', '💅'],
-            str_contains($n, 'ceja')                                  => ['cejas', '✨'],
-            str_contains($n, 'pesta')                                 => ['pestanas', '👁️'],
-            str_contains($n, 'maquill')                               => ['pestanas-luz', '💄'],
-            str_contains($n, 'corporal') || str_contains($n, 'facial') => ['facial-aparato', '🌿'],
-            str_contains($n, 'novia') || str_contains($n, 'xv')       => ['estilista', '👰'],
-            str_contains($n, 'peinado')                               => ['peinado', '💫'],
-            str_contains($n, 'color') || str_contains($n, 'decolor')  => ['peinado', '🎨'],
-            str_contains($n, 'tratamiento')                           => ['lavado', '💧'],
-            str_contains($n, 'extens')                                => ['peinado', '🪮'],
-            default                                                   => ['estilista', '✂️'],
+            str_contains($n, 'una')                                   => ['unas', 'esmalte'],
+            str_contains($n, 'ceja')                                  => ['cejas', 'destellos'],
+            str_contains($n, 'pesta')                                 => ['pestanas', 'ojo'],
+            str_contains($n, 'maquill')                               => ['pestanas-luz', 'brocha'],
+            str_contains($n, 'corporal') || str_contains($n, 'facial') => ['facial-aparato', 'hoja'],
+            str_contains($n, 'novia') || str_contains($n, 'xv')       => ['estilista', 'diamante'],
+            str_contains($n, 'peinado')                               => ['peinado', 'peine'],
+            str_contains($n, 'color') || str_contains($n, 'decolor')  => ['peinado', 'paleta'],
+            str_contains($n, 'tratamiento')                           => ['lavado', 'gota'],
+            str_contains($n, 'extens')                                => ['peinado', 'peine'],
+            default                                                   => ['estilista', 'tijeras'],
         };
     };
+
+
+    // Íconos de línea (trazo dorado) en lugar de emojis
+    $paths = [
+        'tijeras'   => '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+        'destellos' => '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M17 5h4"/>',
+        'ojo'       => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+        'brocha'    => '<path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',
+        'hoja'      => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+        'diamante'  => '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12"/>',
+        'peine'     => '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10M8.5 9v8M12 9v10M15.5 9v8M19 9v10"/>',
+        'paleta'    => '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/>',
+        'gota'      => '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/>',
+        'esmalte'   => '<path d="M10 2h4v5h-4z"/><rect x="6" y="7" width="12" height="15" rx="2"/><path d="M6 13h12"/>',
+        'persona'   => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+        'luna'      => '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+        'calendario'=> '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+        'tarjeta'   => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+        'regalo'    => '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+        'pastel'    => '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3"/>',
+        'ubicacion' => '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+        'reloj'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        'telefono'  => '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    ];
+    $icon = fn ($n) => '<svg class="rd-svg" viewBox="0 0 24 24" aria-hidden="true">' . ($paths[$n] ?? $paths['destellos']) . '</svg>';
 
     $redes = config('services.redes', []);
     $wa = $redes['whatsapp'] ?? 'https://wa.me/524494049194';
@@ -98,20 +123,13 @@
             <span class="rd-hero__kicker">Salón</span>
             <h1 class="rd-hero__title">Beauty Bonita</h1>
             <span class="rd-hero__sub">de belleza</span>
-            <p class="rd-hero__lead">Uñas, pestañas, cejas, faciales, color y peinados. Reserva en minutos, sin pagar por adelantado.</p>
             <div class="rd-hero__ctas">
                 <a href="#servicios" class="rd-btn rd-btn--gold rd-shine" data-go>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
                     Agendar cita
                 </a>
-                <a href="#experiencia" class="rd-btn rd-btn--glass" data-go>Conocer el salón</a>
             </div>
         </div>
-    </div>
-
-    <div class="rd-hero__badges" aria-hidden="true">
-        <div class="rd-float rd-float--1"><span class="rd-float__ico">★</span><div><b>{{ $calif }} en Google</b><small>{{ $totalResenas }} reseñas reales</small></div></div>
-        <div class="rd-float rd-float--2"><span class="rd-float__ico">🎁</span><div><b>15% primera cita</b><small>Reservando en línea</small></div></div>
     </div>
 
     <a href="#servicios" class="rd-scrollcue" data-go aria-label="Bajar a servicios"><span></span></a>
@@ -132,7 +150,7 @@
                 <button class="rd-tab {{ $i === 0 ? 'is-active' : '' }}" role="tab"
                         id="tab-{{ $cat->id_categoria }}" aria-controls="panel-{{ $cat->id_categoria }}"
                         aria-selected="{{ $i === 0 ? 'true' : 'false' }}" data-tab="{{ $cat->id_categoria }}">
-                    <span aria-hidden="true">{{ $ico }}</span> {{ $cat->nombre }}
+                    {!! $icon($ico) !!} {{ $cat->nombre }}
                     <em>{{ $cat->servicios->count() }}</em>
                 </button>
             @endforeach
@@ -145,7 +163,7 @@
                 <aside class="rd-panel__media">
                     <img src="{{ $img($foto) }}" alt="{{ $cat->nombre }} en Beauty Bonita" loading="lazy" width="900" height="1200">
                     <div class="rd-panel__cap">
-                        <span class="rd-icon">{{ $ico }}</span>
+                        <span class="rd-icon">{!! $icon($ico) !!}</span>
                         <div><b>{{ $cat->nombre }}</b><small>{{ $cat->servicios->count() }} {{ Str::plural('servicio', $cat->servicios->count()) }}</small></div>
                     </div>
                 </aside>
@@ -193,9 +211,9 @@
                 Aquí no eres un turno más: eres nuestra invitada.
             </p>
             <ul class="rd-rows">
-                <li data-reveal><span class="rd-icon">🌿</span><div><b>Productos profesionales</b><small>Marcas de salón para cabello, uñas y piel</small></div></li>
-                <li data-reveal><span class="rd-icon">👩‍🎨</span><div><b>Especialistas por servicio</b><small>Eliges con quién te atiendes al reservar</small></div></li>
-                <li data-reveal><span class="rd-icon">🕯️</span><div><b>Cabinas privadas</b><small>Faciales y tratamientos con calma</small></div></li>
+                <li data-reveal><span class="rd-icon">{!! $icon('hoja') !!}</span><div><b>Productos profesionales</b><small>Marcas de salón para cabello, uñas y piel</small></div></li>
+                <li data-reveal><span class="rd-icon">{!! $icon('persona') !!}</span><div><b>Especialistas por servicio</b><small>Eliges con quién te atiendes al reservar</small></div></li>
+                <li data-reveal><span class="rd-icon">{!! $icon('luna') !!}</span><div><b>Cabinas privadas</b><small>Faciales y tratamientos con calma</small></div></li>
             </ul>
             <a href="#servicios" class="rd-btn rd-btn--gold rd-shine" data-go>Reservar mi lugar</a>
         </div>
@@ -220,19 +238,19 @@
         <div class="rd-adv" id="rdAdv">
             <div class="rd-roamer" id="rdRoamer" aria-hidden="true"><span>✦</span><i></i></div>
             <article class="rd-adv__card" data-reveal>
-                <span class="rd-icon">🗓️</span><h3>Agenda 24/7</h3>
+                <span class="rd-icon">{!! $icon('calendario') !!}</span><h3>Agenda 24/7</h3>
                 <p>Reserva a cualquier hora desde tu celular. Ves solo los horarios realmente disponibles.</p>
             </article>
             <article class="rd-adv__card" data-reveal>
-                <span class="rd-icon">💳</span><h3>Sin pago por adelantado</h3>
+                <span class="rd-icon">{!! $icon('tarjeta') !!}</span><h3>Sin pago por adelantado</h3>
                 <p>Inicias sesión con Google, apartas tu cita y pagas en el salón.</p>
             </article>
             <article class="rd-adv__card" data-reveal>
-                <span class="rd-icon">🎁</span><h3>15% en tu primera cita</h3>
+                <span class="rd-icon">{!! $icon('regalo') !!}</span><h3>15% en tu primera cita</h3>
                 <p>Tu primera reserva en línea tiene descuento automático. Sin códigos.</p>
             </article>
             <article class="rd-adv__card" data-reveal>
-                <span class="rd-icon">🎂</span><h3>Regalo de cumpleaños</h3>
+                <span class="rd-icon">{!! $icon('pastel') !!}</span><h3>Regalo de cumpleaños</h3>
                 <p>Registra tu fecha y en tu mes te enviamos un cupón especial por correo.</p>
             </article>
         </div>
@@ -305,9 +323,9 @@
                 <a href="{{ $wa }}" target="_blank" rel="noopener" class="rd-btn rd-btn--outline">WhatsApp</a>
             </div>
             <ul class="rd-info">
-                <li data-reveal><span class="rd-icon">📍</span><div><b>Av. Independencia 1928</b><small>Trojes de Oriente II, Aguascalientes</small></div></li>
-                <li data-reveal><span class="rd-icon">🕘</span><div><b>Lun–Sáb 9:00 – 19:00</b><small>Domingo con cita previa</small></div></li>
-                <li data-reveal><span class="rd-icon">📞</span><div><b><a href="{{ $wa }}" target="_blank" rel="noopener">+52 449 404 9194</a></b><small>Llamadas y WhatsApp</small></div></li>
+                <li data-reveal><span class="rd-icon">{!! $icon('ubicacion') !!}</span><div><b>Av. Independencia 1928</b><small>Trojes de Oriente II, Aguascalientes</small></div></li>
+                <li data-reveal><span class="rd-icon">{!! $icon('reloj') !!}</span><div><b>Lun–Sáb 9:00 – 19:00</b><small>Domingo con cita previa</small></div></li>
+                <li data-reveal><span class="rd-icon">{!! $icon('telefono') !!}</span><div><b><a href="{{ $wa }}" target="_blank" rel="noopener">+52 449 404 9194</a></b><small>Llamadas y WhatsApp</small></div></li>
             </ul>
         </div>
         <div class="rd-visit__media">

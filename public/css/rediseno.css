@@ -434,3 +434,15 @@ a { color: inherit; }
     [data-reveal], .rd-hero__text > *, .rd-float { opacity: 1 !important; transform: none !important; filter: none !important; }
     .rd-fill .w { opacity: 1 !important; }
 }
+
+/* ---------- Íconos de línea (sustituyen a los emojis) ---------- */
+.rd-svg { width: 24px; height: 24px; fill: none; stroke: var(--gold-d); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rd-icon { background: #fff; box-shadow: 0 8px 20px rgba(216, 180, 92, .16), inset 0 0 0 1px rgba(216, 180, 92, .45); }
+.rd-panel__cap .rd-svg { width: 21px; height: 21px; }
+.rd-tab .rd-svg { width: 16px; height: 16px; stroke-width: 1.7; }
+.rd-tab.is-active .rd-svg { stroke: #2a1f0a; }
+.rd-adv__card.is-lit .rd-icon { background: linear-gradient(135deg, #fffaf0, #f6e8c6); }
+
+/* Portada: solo título y botón */
+.rd-hero__ctas { margin-top: 38px; }
+.rd-hero__ctas .rd-btn { padding: 17px 36px; font-size: 1rem; letter-spacing: .04em; }

@@ -187,7 +187,7 @@
     });
     heroTl.to('#rdHeroBg', { scale: 1.22, ease: 'none' }, 0)
         .to('#rdHeroText', { scale: 1.12, ease: 'none' }, 0)
-        .to('.rd-hero__badges, .rd-scrollcue', { opacity: 0, ease: 'none', duration: 0.35 }, 0)
+        .to('.rd-scrollcue', { opacity: 0, ease: 'none', duration: 0.35 }, 0)
         .to('#rdHeroText', { opacity: 0, ease: 'none', duration: 0.4 }, 0.5)
         .to('#rdHeroVeil', { opacity: 1, ease: 'none', duration: 0.45 }, 0.55);
 
