@@ -10,12 +10,13 @@
     const isMobile = () => window.innerWidth <= 900;
     const $ = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-    const HEADER = 84;
+    const HEADER = 20;
 
     /* ---------- Scroll suave ---------- */
     let lenis = null;
     if (!reduce && window.Lenis) {
         lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+        window.lenis = lenis;
         if (window.gsap && window.ScrollTrigger) {
             gsap.registerPlugin(ScrollTrigger);
             lenis.on('scroll', ScrollTrigger.update);
@@ -37,22 +38,13 @@
         else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + off, behavior: reduce ? 'auto' : 'smooth' });
     };
 
-    const header = $('#rdHeader');
+    const header = document.querySelector('.Normal-header');
 
-    /* ---------- Menú ---------- */
-    const burger = $('#rdBurger');
-    const nav = $('#rdNav');
-    const cerrarMenu = () => { nav.classList.remove('is-open'); header.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); };
-    burger.addEventListener('click', () => {
-        const abierto = nav.classList.toggle('is-open');
-        header.classList.toggle('menu-open', abierto);
-        burger.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-    });
+    // Enlaces internos (#servicios, etc.) con scroll suave
     $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => {
         const h = a.getAttribute('href');
         if (!h || h.charAt(0) !== '#') return;
         e.preventDefault();
-        cerrarMenu();
         irA(h);
     }));
 
@@ -61,7 +53,11 @@
     const servicios = $('#servicios');
     const onScroll = () => {
         const y = window.scrollY;
-        header.classList.toggle('is-scrolled', y > 40);
+        // La fila de categorías se pega debajo del menú (o arriba si el menú se escondió)
+        if (header) {
+            const visible = !header.classList.contains('is-hidden');
+            document.documentElement.style.setProperty('--rd-top', (visible ? header.offsetHeight : 0) + 'px');
+        }
         // La barra aparece al pasar el hero y se esconde mientras ves los servicios
         const r = servicios.getBoundingClientRect();
         const enServicios = r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;

@@ -72,38 +72,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="{{ $img('hero-salon') }}" media="(min-width: 701px)">
     <link rel="preload" as="image" href="{{ $img('hero-salon-movil') }}" media="(max-width: 700px)">
+    {{-- CSS del menú del sitio (el @push del parcial llega tarde en una vista sin layout) --}}
+    <link rel="stylesheet" href="{{ asset('css/hero.css') }}">
     <link rel="stylesheet" href="{{ asset('css/rediseno.css') }}?v={{ filemtime(public_path('css/rediseno.css')) }}">
 </head>
 <body class="rd">
 
-{{-- ===================== HEADER ===================== --}}
-<header class="rd-header" id="rdHeader">
-    <div class="rd-wrap rd-header__in">
-        <a href="{{ route('rediseno') }}" class="rd-brand" aria-label="Beauty Bonita - Inicio">
-            <img class="rd-brand__light" src="{{ asset('iconos/logo blanco.png') }}" alt="Beauty Bonita" width="132" height="44">
-            <img class="rd-brand__dark" src="{{ asset('iconos/logo negro.png') }}" alt="" aria-hidden="true" width="132" height="44">
-        </a>
-
-        <nav class="rd-nav" id="rdNav" aria-label="Principal">
-            <a href="#servicios" data-go>Servicios</a>
-            <a href="#experiencia" data-go>Experiencia</a>
-            <a href="#galeria" data-go>Galería</a>
-            <a href="#resenas" data-go>Reseñas</a>
-            <a href="#visitanos" data-go>Visítanos</a>
-            @auth
-                <a href="{{ url('/mis-reservas') }}">Mis citas</a>
-            @else
-                <a href="{{ route('login.form') }}">Iniciar sesión</a>
-            @endauth
-        </nav>
-
-        <a href="#servicios" class="rd-btn rd-btn--gold rd-btn--sm rd-shine rd-header__cta" data-go>Agendar cita</a>
-
-        <button class="rd-burger" id="rdBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="rdNav">
-            <span></span><span></span><span></span>
-        </button>
-    </div>
-</header>
+{{-- Menú: el mismo del sitio actual (lleva a las páginas que ya existen) --}}
+@include('beauty.partials.header')
 
 <main class="rd-main">
 
@@ -374,6 +350,7 @@
     Agendar cita
 </a>
 
+@stack('scripts')
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
