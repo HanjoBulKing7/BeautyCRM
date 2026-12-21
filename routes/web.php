@@ -27,13 +27,12 @@ use App\Http\Controllers\BajaCorreosController;
 // Rutas Públicas (Cliente)
 // =============================
 // La portada vive en "/" (lo que Google indexa); /home queda como alias permanente.
-Route::get('/', [HomeController::class, 'index'])
+Route::get('/', [HomeController::class, 'rediseno'])
     ->name('cliente.home');
 Route::redirect('/home', '/', 301)->name('root');
 
-// Propuesta de rediseño (aparte de la portada actual; no se indexa en Google)
-Route::get('/nuevo-inicio', [HomeController::class, 'rediseno'])
-    ->name('rediseno');
+// La propuesta vivió en /nuevo-inicio; ahora es la portada
+Route::redirect('/nuevo-inicio', '/', 301)->name('rediseno');
 
 // SEO: mapa del sitio para Google
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])

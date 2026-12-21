@@ -1,4 +1,4 @@
-{{-- Propuesta de rediseño de la portada (página aparte: /nuevo-inicio).
+{{-- Portada de Beauty Bonita (rediseño; la versión anterior sigue en home.blade.php).
      Inspirada en el lenguaje visual de Tu Web Perfecta, con la paleta de Beauty Bonita.
      Usa los mismos servicios, reseñas y la misma reserva (/agendar-cita?servicio=ID). --}}
 @php
@@ -61,11 +61,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beauty Bonita | Salón de belleza en Aguascalientes</title>
-    <meta name="description" content="Uñas, pestañas, cejas, faciales, peinados y maquillaje en Aguascalientes. Agenda tu cita en línea en Beauty Bonita.">
-    {{-- Es una propuesta: que Google no la indexe todavía --}}
-    <meta name="robots" content="noindex, nofollow">
+    {{-- ================= SEO ================= --}}
+    @php
+        $seoTitulo = 'Beauty Bonita | Salón de belleza en Aguascalientes';
+        $seoDescripcion = 'Salón de belleza en Aguascalientes: uñas acrílicas y gelish, extensiones de pestañas, diseño de cejas, faciales, color, peinados y maquillaje. Agenda tu cita en línea en Beauty Bonita, sin pagar por adelantado.';
+        $seoImagen = asset('images/vista-previa-social.jpg');
+        $seoCanonica = url('/');
+    @endphp
+    <title>{{ $seoTitulo }}</title>
+    <meta name="description" content="{{ $seoDescripcion }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ $seoCanonica }}">
     <meta name="theme-color" content="#faf6ef">
+    @if (config('services.google.site_verification'))
+        <meta name="google-site-verification" content="{{ config('services.google.site_verification') }}">
+    @endif
+
+    {{-- Vista previa en WhatsApp / Facebook / X --}}
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Beauty Bonita">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $seoTitulo }}">
+    <meta property="og:description" content="{{ $seoDescripcion }}">
+    <meta property="og:url" content="{{ $seoCanonica }}">
+    <meta property="og:image" content="{{ $seoImagen }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitulo }}">
+    <meta name="twitter:description" content="{{ $seoDescripcion }}">
+    <meta name="twitter:image" content="{{ $seoImagen }}">
+
+    {{-- Ficha del negocio para Google (schema.org), con el catálogo de servicios --}}
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BeautySalon',
+        '@id' => url('/') . '#negocio',
+        'name' => 'Beauty Bonita',
+        'url' => url('/'),
+        'logo' => asset('images/logo-email.png'),
+        'image' => [asset('images/vista-previa-social.jpg'), asset('images/rediseno/hero-salon.webp'), asset('images/rediseno/recepcion.webp')],
+        'description' => 'Salón de belleza en Aguascalientes: uñas, pestañas, cejas, faciales, color, peinados y maquillaje.',
+        'telephone' => '+52 449 404 9194',
+        'priceRange' => '$$',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Av. Independencia 1928, Trojes de Oriente II',
+            'addressLocality' => 'Aguascalientes',
+            'addressRegion' => 'Ags.',
+            'addressCountry' => 'MX',
+        ],
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 21.928188, 'longitude' => -102.301033],
+        'hasMap' => 'https://maps.app.goo.gl/7eWofigTwTfLXbxX6',
+        'sameAs' => array_values(array_filter(array_merge(
+            array_values(\Illuminate\Support\Arr::except(config('services.redes', []), ['whatsapp'])),
+            ['https://maps.app.goo.gl/7eWofigTwTfLXbxX6']
+        ))),
+        'areaServed' => 'Aguascalientes',
+        'openingHoursSpecification' => [[
+            '@type' => 'OpeningHoursSpecification',
+            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            'opens' => '09:00',
+            'closes' => '19:00',
+        ]],
+        'hasOfferCatalog' => [
+            '@type' => 'OfferCatalog',
+            'name' => 'Servicios',
+            'itemListElement' => $categorias->map(fn ($c) => [
+                '@type' => 'OfferCatalog',
+                'name' => $c->nombre,
+                'itemListElement' => $c->servicios->map(fn ($s) => [
+                    '@type' => 'Offer',
+                    'price' => number_format((float) $s->precio, 2, '.', ''),
+                    'priceCurrency' => 'MXN',
+                    'url' => route('agendarcita.create', ['servicio' => $s->id_servicio]),
+                    'itemOffered' => ['@type' => 'Service', 'name' => $s->nombre_servicio],
+                ])->values()->all(),
+            ])->values()->all(),
+        ],
+        'potentialAction' => [
+            '@type' => 'ReserveAction',
+            'target' => url('/agendar-cita'),
+            'name' => 'Agendar cita',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    </script>
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
