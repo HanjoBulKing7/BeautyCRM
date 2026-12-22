@@ -11,10 +11,14 @@
     const $ = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
     const HEADER = 20;
+    // Celulares y tabletas: scroll nativo del teléfono y solo efectos ligeros
+    // (el scroll suave, la portada fijada con zoom y los desenfoques se sienten trabados ahí)
+    const tactil = window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
+    if (tactil) document.documentElement.classList.add('rd-tactil');
 
     /* ---------- Scroll suave ---------- */
     let lenis = null;
-    if (!reduce && window.Lenis) {
+    if (!reduce && !tactil && window.Lenis) {
         lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
         window.lenis = lenis;
         if (window.gsap && window.ScrollTrigger) {
@@ -28,6 +32,8 @@
         }
     } else if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
+        // La barra de direcciones del celular cambia la altura: no recalcular por eso
+        ScrollTrigger.config({ ignoreMobileResize: true });
     }
 
     const irA = (hash, extra = 0) => {
@@ -178,6 +184,7 @@
     // Hero: se desvanece y se aleja al bajar (como el hero de TWP)
     // (misma idea que la portada actual: se fija, la foto hace zoom y el texto crece y se va;
     //  aquí el velo es crema en vez de negro, para pasar suave a las secciones claras)
+    if (!tactil) {
     const heroTl = gsap.timeline({
         scrollTrigger: { trigger: '.rd-hero', start: 'top top', end: '+=110%', scrub: true, pin: true, anticipatePin: 1 },
     });
@@ -192,6 +199,13 @@
         scale: 1.06, opacity: 0.4, ease: 'none',
         scrollTrigger: { trigger: '#servicios', start: 'top 90%', end: 'top 35%', scrub: true },
     });
+    } else {
+        // En celular: sin fijar la portada; el texto solo se desvanece al bajar
+        gsap.to('#rdHeroText, .rd-scrollcue', {
+            opacity: 0, y: -40, ease: 'none',
+            scrollTrigger: { trigger: '.rd-hero', start: 'top top', end: 'bottom 30%', scrub: true },
+        });
+    }
 
     // Texto que se llena palabra por palabra
     $$('[data-fill]').forEach((p) => {
@@ -204,6 +218,7 @@
 
     // Fotos que se descubren como cortina
     $$('.rd-clip').forEach((f) => {
+        if (tactil) return; // en celular la foto aparece con el revelado normal
         gsap.fromTo(f, { clipPath: 'inset(18% 12% 18% 12% round 22px)' }, {
             clipPath: 'inset(0% 0% 0% 0% round 22px)', ease: 'none',
             scrollTrigger: { trigger: f, start: 'top 90%', end: 'top 40%', scrub: true },

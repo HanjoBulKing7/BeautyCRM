@@ -155,7 +155,7 @@
     <link rel="preload" as="image" href="{{ $img('hero-salon-movil') }}" media="(max-width: 700px)">
     {{-- CSS del menú del sitio (el @push del parcial llega tarde en una vista sin layout) --}}
     <link rel="stylesheet" href="{{ asset('css/hero.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/rediseno.css') }}?v=20261221b">
+    <link rel="stylesheet" href="{{ asset('css/rediseno.css') }}?v=20261221c">
 </head>
 <body class="rd">
 
@@ -435,6 +435,6 @@
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="{{ asset('js/rediseno.js') }}?v=20261221b" defer></script>
+<script src="{{ asset('js/rediseno.js') }}?v=20261221c" defer></script>
 </body>
 </html>

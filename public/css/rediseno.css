@@ -405,3 +405,18 @@ html.lenis, html.lenis body { scroll-behavior: auto; }
 /* Portada: solo título y botón */
 .rd-hero__ctas { margin-top: 38px; }
 .rd-hero__ctas .rd-btn { padding: 17px 36px; font-size: 1rem; letter-spacing: .04em; }
+
+/* ---------- Celular / táctil: scroll fluido ----------
+   Sin desenfoques animados ni vidrio esmerilado (es lo que más traba al deslizar) */
+.rd-tactil [data-reveal] { filter: none; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.rd-tactil [data-reveal].is-in { transform: none; }
+.rd-tactil .rd-glow { display: none; }
+.rd-tactil .rd-hero__bg, .rd-tactil .rd-hero__veil, .rd-tactil .rd-gallery__track { will-change: auto; }
+.rd-tactil .rd-tabs, .rd-tactil .rd-panel__cap, .rd-tactil .rd-btn--white, .rd-tactil .rd-btn--glass,
+.rd-tactil .rd-shot figcaption, .rd-tactil .rd-badge-float { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.rd-tactil .rd-tabs { background: var(--cream); }
+@keyframes rdPanelLigero { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rd-tactil .rd-panel.is-active { animation-name: rdPanelLigero; }
+@media (max-width: 700px) {
+    .rd-hero__bg { object-position: center center; }
+}
